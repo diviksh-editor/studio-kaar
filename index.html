@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Kaar — hair salon, Ujjain (practice sample)</title>
+<meta name="description" content="Practice sample of a salon website: services, prices, timings and booking by call. Not a real business.">
+<style>
+:root{
+  --ink:#0B0A09; --paper:#F3EFE7; --cream:#E8E1D4; --muted:#8C857A; --line:rgba(243,239,231,.14);
+  --pad:clamp(20px,5vw,72px);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.samplebar{position:fixed;top:0;left:0;right:0;z-index:60;background:#151311;color:#CFC7B9;font-size:11px;letter-spacing:.06em;text-align:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.nav{position:fixed;top:33px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);background:linear-gradient(#0b0a09ee,#0b0a0900)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+.brand .mk{width:26px;height:26px;border:1px solid var(--paper);border-radius:50%;display:grid;place-items:center;font-size:11px;font-family:var(--sans);letter-spacing:.04em}
+.nav .call{border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+main{padding-top:33px}
+section{padding:clamp(56px,9vw,120px) var(--pad)}
+.eyebrow{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.eyebrow:after{content:"";height:1px;flex:1;background:var(--line)}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,104px)}
+h2{font-size:clamp(30px,5vw,58px)}
+p{line-height:1.6;color:#CFC7B9}
+.hero{min-height:min(88vh,820px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:end;padding-top:clamp(90px,14vw,150px)}
+.hero h1 em{font-style:italic;color:var(--cream)}
+.hero .sub{max-width:44ch;margin:26px 0 30px;font-size:clamp(14px,1.4vw,16.5px)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--paper);color:#0B0A09;padding:15px 26px;border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.btn.ghost{background:none;color:var(--paper);border:1px solid var(--line)}
+.heroart{position:relative;aspect-ratio:3/4;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:
+  radial-gradient(120% 80% at 70% 10%,#221f1b 0%,#121110 60%,#0B0A09 100%)}
+.heroart .strand{position:absolute;inset:0}
+.heroart .cap{position:absolute;left:14px;bottom:12px;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:#8C857A}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid2>div{background:var(--ink);padding:clamp(22px,3vw,40px)}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc article{background:var(--ink);padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:10px}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,27px);margin:0}
+.svc .price{font-size:12px;letter-spacing:.16em;color:var(--cream);text-transform:uppercase}
+.svc p{font-size:13.5px;margin:0;color:#A9A29A}
+.note{font-size:11px;letter-spacing:.1em;color:#6F6961;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0;position:relative;aspect-ratio:3/4;border:1px solid var(--line);overflow:hidden;background:linear-gradient(160deg,#191715,#0d0c0b)}
+.gal figure span{position:absolute;left:10px;bottom:9px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#7C766D}
+.gal figure i{position:absolute;inset:0;background-image:repeating-linear-gradient(115deg,rgba(232,225,212,.10) 0 1px,transparent 1px 9px)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.hours div{background:var(--ink);padding:18px 22px;display:flex;justify-content:space-between;font-size:13.5px;color:#CFC7B9}
+.hours div b{font-weight:500;color:var(--paper)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;background:var(--paper);color:#0B0A09;border-radius:3px;padding:clamp(28px,4vw,56px)}
+.book h2{color:#0B0A09}
+.book p{color:#4A453D}
+.book .btn{background:#0B0A09;color:var(--paper)}
+.book .rows{margin-top:18px;border-top:1px solid rgba(11,10,9,.25)}
+.book .rows div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(11,10,9,.14);font-size:13px}
+footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#8C857A}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .heroart{aspect-ratio:4/3;order:-1}
+  .svc,.grid2,.hours,.gal,.book{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .nav .call{display:none}
+}
+/* ---------------- intro ---------------- */
+#intro{position:fixed;inset:0;z-index:100;background:#070706;overflow:hidden}
+#intro.gone{display:none}
+#hair{position:absolute;inset:0;width:100%;height:100%}
+#intro .word{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--serif);font-size:clamp(28px,4.4vw,54px);color:#E8E1D4;opacity:0;letter-spacing:.04em}
+#intro .word small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:#6F6961;margin-top:14px}
+#intro .hint{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#4A453D}
+#intro svg.scissors{position:absolute;top:50%;left:50%;width:min(46vw,300px);transform:translate(-50%,-50%) rotate(-18deg) scale(.6);opacity:0}
+#intro .cutline{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#E8E1D4,transparent);transform:scaleX(0);transform-origin:center}
+#intro .half{position:absolute;left:0;width:100%;height:50%;background:#070706;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
+#intro .half.t{top:0}
+#intro .half.b{bottom:0}
+#intro.open .half.t{transform:translateY(-100%)}
+#intro.open .half.b{transform:translateY(100%)}
+#intro .split .word{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body class="lock">
+<div id="intro" aria-hidden="true">
+  <canvas id="hair"></canvas>
+  <svg class="scissors" viewBox="0 0 200 90" fill="none" stroke="#E8E1D4" stroke-width="3" stroke-linecap="round">
+    <circle cx="22" cy="26" r="14"/><circle cx="22" cy="64" r="14"/>
+    <path d="M35 32 L186 22"/><path d="M35 58 L186 68"/>
+    <circle cx="100" cy="45" r="3" fill="#E8E1D4" stroke="none"/>
+  </svg>
+  <div class="cutline"></div>
+  <div class="half t"></div><div class="half b"></div>
+  <div class="word">Studio Kaar<small>Hair, cut with intent · Ujjain</small></div>
+  <div class="hint">sound on</div>
+</div>
+
+<div class="samplebar">Practice sample — a design for a salon, not a real business. Prices and photos are placeholders.</div>
+
+<nav class="nav">
+  <a class="brand" href="#top"><span class="mk">SK</span> Studio Kaar</a>
+  <a class="call" href="tel:+917583083647">Book · 75830 83647</a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Ujjain · Since 2019</div>
+      <h1 style="margin-top:22px">Hair, cut<br>with <em>intent.</em></h1>
+      <p class="sub">A two-chair studio on Cosmos Road. Cut, colour and finish, done by the same hands every visit, in about forty minutes.</p>
+      <a class="btn" href="tel:+917583083647">Call to book</a>
+      <a class="btn ghost" href="#services" style="margin-left:10px">See the menu</a>
+    </div>
+    <div class="heroart">
+      <canvas class="strand" id="herohair"></canvas>
+      <span class="cap">Studio sample</span>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="eyebrow">01 — The menu</div>
+    <h2 style="margin:18px 0 30px">What happens<br>in the chair.</h2>
+    <div class="svc">
+      <article><h3>Cut &amp; finish</h3><span class="price">₹350 · 40 min</span><p>Consultation, wash, cut to the head you actually have, and a finish you can repeat at home.</p></article>
+      <article><h3>Fade / beard shape</h3><span class="price">₹250 · 30 min</span><p>Clipper work blended by hand, beard line taken with a razor, hot towel at the end.</p></article>
+      <article><h3>Colour</h3><span class="price">₹1,200 and up</span><p>Ammonia-free colour, patch test the day before, strand check before anything goes on.</p></article>
+      <article><h3>Keratin / smoothening</h3><span class="price">₹2,800 and up</span><p>Two sittings for long hair. We tell you honestly if your hair will not take it.</p></article>
+      <article><h3>Head massage</h3><span class="price">₹300 · 20 min</span><p>Oil, warm towel, no talking if you do not want to.</p></article>
+      <article><h3>Bridal / event</h3><span class="price">On consultation</span><p>Trial a week before, photos of the plan before the day.</p></article>
+    </div>
+    <p class="note" style="margin-top:16px">Prices are placeholders for this sample.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">02 — The room</div>
+    <h2 style="margin:18px 0 30px">Two chairs,<br>no queue.</h2>
+    <div class="gal">
+      <figure><i></i><span>Sample 01</span></figure>
+      <figure><i></i><span>Sample 02</span></figure>
+      <figure><i></i><span>Sample 03</span></figure>
+      <figure><i></i><span>Sample 04</span></figure>
+    </div>
+    <p class="note" style="margin-top:16px">Real photos replace these four slots.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">03 — The week</div>
+    <h2 style="margin:18px 0 30px">Open when<br>you are free.</h2>
+    <div class="hours">
+      <div><b>Monday — Friday</b><span>10:00 — 20:30</span></div>
+      <div><b>Saturday</b><span>09:30 — 21:00</span></div>
+      <div><b>Sunday</b><span>11:00 — 18:00</span></div>
+      <div><b>Last chair</b><span>one hour before close</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="book">
+      <div>
+        <div class="eyebrow" style="color:#7A7368">04 — Book</div>
+        <h2 style="margin:16px 0 14px">One call,<br>one chair.</h2>
+        <p>Message or call, tell me the day and the service, and it is held. No deposit.</p>
+        <a class="btn" href="tel:+917583083647">Call 75830 83647</a>
+      </div>
+      <div class="rows">
+        <div><span>Phone</span><b>+91 75830 83647</b></div>
+        <div><span>Where</span><b>Cosmos Road, Nanakheda, Ujjain</b></div>
+        <div><span>Instagram</span><b>Not used in this sample</b></div>
+        <div><span>Parking</span><b>Two-wheeler, in front</b></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Studio Kaar — practice sample, built as a design example.</span>
+    <span>Ujjain, Madhya Pradesh</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- hair ---------- */
+  function strands(canvas, opts){
+    var ctx = canvas.getContext('2d'), dpr = Math.min(devicePixelRatio||1,2), W=0,H=0, t=0;
+    function size(){
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W*dpr; canvas.height = H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    size(); addEventListener('resize', size, {passive:true});
+    var N = opts.count, seeds=[];
+    for(var i=0;i<N;i++){
+      seeds.push({x:Math.random(), len:.55+Math.random()*.45, w:.4+Math.random()*1.3,
+                  amp:6+Math.random()*22, ph:Math.random()*Math.PI*2, sp:.25+Math.random()*.6,
+                  a:.10+Math.random()*.42, hue:Math.random()});
+    }
+    function draw(dt){
+      t += dt;
+      ctx.clearRect(0,0,W,H);
+      var cx = W*(opts.cx||.5), topY = H*0.02;
+      for(var i=0;i<N;i++){
+        var s=seeds[i], x = s.x*W, len = s.len*H;
+        var sway = Math.sin(t*s.sp + s.ph)*s.amp;
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.bezierCurveTo(x+sway*.4, H*.32, x+sway, H*.62, x+sway*1.5, topY+len);
+        ctx.lineWidth = s.w;
+        ctx.strokeStyle = 'rgba('+(opts.light?232:232)+','+(opts.light?225:225)+','+(opts.light?212:212)+','+s.a+')';
+        ctx.stroke();
+      }
+    }
+    return {draw:draw};
+  }
+
+  var intro = document.getElementById('intro');
+  var hairCanvas = document.getElementById('hair');
+  var hair = strands(hairCanvas, {count: window.innerWidth<700?110:200, cx:.5, light:true});
+  var heroCanvas = document.getElementById('herohair');
+  var heroHair = heroCanvas ? strands(heroCanvas, {count: 70, cx:.55, light:true}) : null;
+
+  var last = performance.now(), raf=null;
+  function loop(now){
+    var dt = Math.min((now-last)/1000, .05); last = now;
+    if(!intro.classList.contains('gone')) hair.draw(dt);
+    if(heroHair) heroHair.draw(dt);
+    raf = requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- snip sound ---------- */
+  var ac=null, snipQueued=false;
+  function audio(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; } } return ac; }
+  function snip(){
+    var a = audio(); if(!a) return;
+    if(a.state==='suspended'){ a.resume().catch(function(){}); }
+    var now = a.currentTime;
+    /* two metallic blade clicks, very short, with a thin metallic ring */
+    [0, .085].forEach(function(off, idx){
+      var buf = a.createBuffer(1, Math.floor(a.sampleRate*0.05), a.sampleRate);
+      var d = buf.getChannelData(0);
+      for(var i=0;i<d.length;i++){ d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length, 7); }
+      var src = a.createBufferSource(); src.buffer = buf;
+      var bp = a.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = idx? 5200 : 3800; bp.Q.value = 6;
+      var g = a.createGain(); g.gain.value = idx? .32 : .5;
+      src.connect(bp); bp.connect(g); g.connect(a.destination);
+      src.start(now+off);
+      var osc = a.createOscillator(), og = a.createGain();
+      osc.type='triangle'; osc.frequency.setValueAtTime(idx? 2400:1800, now+off);
+      osc.frequency.exponentialRampToValueAtTime(idx? 900:700, now+off+.09);
+      og.gain.setValueAtTime(.0001, now+off); og.gain.exponentialRampToValueAtTime(.12, now+off+.006); og.gain.exponentialRampToValueAtTime(.0001, now+off+.13);
+      osc.connect(og); og.connect(a.destination); osc.start(now+off); osc.stop(now+off+.16);
+    });
+    snipQueued = true;
+  }
+
+  /* ---------- the cut ---------- */
+  var scissors = intro.querySelector('.scissors');
+  var cutline = intro.querySelector('.cutline');
+  var word = intro.querySelector('.word');
+
+  var t = reduce ? 0 : 0;
+  function at(ms, fn){ setTimeout(fn, reduce ? ms*0.35 : ms); }
+
+  at(220, function(){ word.style.transition='opacity 1.1s ease'; word.style.opacity='1'; });
+  at(1500, function(){
+    scissors.style.transition='opacity .5s ease, transform 1.25s cubic-bezier(.22,.8,.24,1)';
+    scissors.style.opacity='1';
+    scissors.style.transform='translate(-50%,-50%) rotate(-18deg) scale(1)';
+  });
+  at(2650, function(){
+    scissors.style.transition='transform .42s cubic-bezier(.5,0,.3,1)';
+    scissors.style.transform='translate(-50%,-50%) rotate(6deg) scale(1.02)';
+    snip();
+  });
+  at(3050, function(){
+    cutline.style.transition='transform .5s ease';
+    cutline.style.transform='scaleX(1)';
+  });
+  at(3450, function(){
+    word.style.transition='opacity .5s ease, transform .9s ease';
+    word.style.opacity='0';
+    intro.classList.add('split');
+    scissors.style.transition='opacity .4s ease'; scissors.style.opacity='0';
+  });
+  at(3700, function(){
+    intro.classList.add('open');
+    document.body.classList.remove('lock');
+  });
+  at(4800, function(){ intro.classList.add('gone'); cancelAnimationFrame(raf); });
+
+  /* autoplay policies can block audio until the first tap: keep one ready */
+  addEventListener('pointerdown', function once(){
+    var a = audio(); if(a && a.state==='suspended') a.resume().catch(function(){});
+    removeEventListener('pointerdown', once);
+  }, {once:true});
+})();
+</script>
+</body>
+</html>
