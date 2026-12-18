@@ -72,13 +72,13 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
 /* ---------------- intro ---------------- */
 #intro{position:fixed;inset:0;z-index:100;background:#070706;overflow:hidden}
 #intro.gone{display:none}
-#hair{position:absolute;inset:0;width:100%;height:100%}
-#intro .word{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--serif);font-size:clamp(28px,4.4vw,54px);color:#E8E1D4;opacity:0;letter-spacing:.04em}
+#hair{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#intro .word{z-index:6;position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--serif);font-size:clamp(28px,4.4vw,54px);color:#E8E1D4;opacity:0;letter-spacing:.04em}
 #intro .word small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:#6F6961;margin-top:14px}
-#intro .hint{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#4A453D}
-#intro svg.scissors{position:absolute;top:50%;left:50%;width:min(46vw,300px);transform:translate(-50%,-50%) rotate(-18deg) scale(.6);opacity:0}
-#intro .cutline{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#E8E1D4,transparent);transform:scaleX(0);transform-origin:center}
-#intro .half{position:absolute;left:0;width:100%;height:50%;background:#070706;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
+#intro .hint{z-index:6;position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#4A453D}
+#intro svg.scissors{z-index:4;position:absolute;top:50%;left:50%;width:min(46vw,300px);transform:translate(-50%,-50%) rotate(-18deg) scale(.6);opacity:0}
+#intro .cutline{z-index:5;position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#E8E1D4,transparent);transform:scaleX(0);transform-origin:center}
+#intro .half{position:absolute;left:0;width:100%;height:50%;background:#070706;z-index:2;transition:transform 1.05s cubic-bezier(.76,0,.24,1)}
 #intro .half.t{top:0}
 #intro .half.b{bottom:0}
 #intro.open .half.t{transform:translateY(-100%)}
@@ -189,34 +189,73 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
 
   /* ---------- hair ---------- */
   function strands(canvas, opts){
-    var ctx = canvas.getContext('2d'), dpr = Math.min(devicePixelRatio||1,2), W=0,H=0, t=0;
+    var ctx = canvas.getContext('2d'), dpr = Math.min(devicePixelRatio||1,2), W=1,H=1, t=0, seeds=[], clumps=[];
     function size(){
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = W*dpr; canvas.height = H*dpr;
+      W = canvas.clientWidth || canvas.parentNode.clientWidth || innerWidth;
+      H = canvas.clientHeight || canvas.parentNode.clientHeight || innerHeight;
+      canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
       ctx.setTransform(dpr,0,0,dpr,0,0);
+      build();
     }
-    size(); addEventListener('resize', size, {passive:true});
-    var N = opts.count, seeds=[];
-    for(var i=0;i<N;i++){
-      seeds.push({x:Math.random(), len:.55+Math.random()*.45, w:.4+Math.random()*1.3,
-                  amp:6+Math.random()*22, ph:Math.random()*Math.PI*2, sp:.25+Math.random()*.6,
-                  a:.10+Math.random()*.42, hue:Math.random()});
+    function build(){
+      seeds=[]; clumps=[];
+      var N = Math.round((opts.count||200) * Math.min(1, W/900 + .35));
+      var nc = Math.max(6, Math.round(N/18));
+      for(var c=0;c<nc;c++) clumps.push({off:(c/(nc-1)-.5)*2, amp:6+Math.random()*14, sp:.35+Math.random()*.5, ph:Math.random()*Math.PI*2});
+      for(var i=0;i<N;i++){
+        var cl = clumps[Math.floor(Math.random()*nc)];
+        seeds.push({
+          u: Math.random(),                 /* across the hairline */
+          drop: .55 + Math.random()*.45,    /* how far it falls */
+          w: .35 + Math.random()*1.15,
+          a: .08 + Math.random()*.34,
+          cl: cl,
+          curl: (Math.random()-.5)*.5,
+          taper: .5 + Math.random()*.7
+        });
+      }
     }
     function draw(dt){
       t += dt;
       ctx.clearRect(0,0,W,H);
-      var cx = W*(opts.cx||.5), topY = H*0.02;
-      for(var i=0;i<N;i++){
-        var s=seeds[i], x = s.x*W, len = s.len*H;
-        var sway = Math.sin(t*s.sp + s.ph)*s.amp;
+      var cx = W*0.5, headW = Math.min(W*.62, 520), headTop = H*0.06;
+      /* head and neck silhouette, so the hair reads as hair on a person */
+      ctx.fillStyle='rgba(20,18,16,.92)';
+      ctx.beginPath();
+      ctx.moveTo(cx-headW*.34, headTop+headW*.30);
+      ctx.bezierCurveTo(cx-headW*.36, headTop-headW*.06, cx+headW*.36, headTop-headW*.06, cx+headW*.34, headTop+headW*.30);
+      ctx.bezierCurveTo(cx+headW*.30, headTop+headW*.66, cx+headW*.14, headTop+headW*.80, cx, headTop+headW*.82);
+      ctx.bezierCurveTo(cx-headW*.14, headTop+headW*.80, cx-headW*.30, headTop+headW*.66, cx-headW*.34, headTop+headW*.30);
+      ctx.fill();
+      ctx.fillRect(cx-headW*.10, headTop+headW*.78, headW*.20, headW*.30);
+      /* hair: strands start on the hairline arc and fall past the jaw */
+      for(var i=0;i<seeds.length;i++){
+        var s=seeds[i], cl=s.cl;
+        var ang = (s.u-.5)*Math.PI*1.15;
+        var sx = cx + Math.sin(ang)*headW*.36;
+        var sy = headTop + headW*.30 - Math.cos(ang)*headW*.34;
+        var sway = Math.sin(t*cl.sp + cl.ph + s.u*3)*cl.amp;
+        var len = headW*(0.75 + s.drop*0.9);
+        var ex = sx + sway*1.2 + s.curl*40, ey = sy + len;
         ctx.beginPath();
-        ctx.moveTo(x, topY);
-        ctx.bezierCurveTo(x+sway*.4, H*.32, x+sway, H*.62, x+sway*1.5, topY+len);
+        ctx.moveTo(sx, sy);
+        ctx.bezierCurveTo(sx+sway*.5+s.curl*12, sy+len*.34, sx+sway*1.4+s.curl*26, sy+len*.7, ex, ey);
         ctx.lineWidth = s.w;
-        ctx.strokeStyle = 'rgba('+(opts.light?232:232)+','+(opts.light?225:225)+','+(opts.light?212:212)+','+s.a+')';
+        ctx.strokeStyle = 'rgba(236,229,216,'+s.a+')';
         ctx.stroke();
+        /* a brighter thin highlight on some strands */
+        if(s.u>.42){
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.bezierCurveTo(sx+sway*.5, sy+len*.34, sx+sway*1.4, sy+len*.7, ex, ey);
+          ctx.lineWidth = Math.max(.3, s.w*.4);
+          ctx.strokeStyle = 'rgba(255,250,240,'+(s.a*.5)+')';
+          ctx.stroke();
+        }
       }
     }
+    size(); addEventListener('resize', size, {passive:true});
+    requestAnimationFrame(size);
     return {draw:draw};
   }
 
