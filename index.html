@@ -106,8 +106,10 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
 .foot-brand .mark{width:19px;height:19px;color:var(--muted)}
 /* intro: mark and name, then the page is simply there */
 #intro{position:fixed;inset:0;z-index:90;background:var(--ox);display:grid;place-items:center}
-#intro .word{text-align:center;font-family:var(--serif);font-size:clamp(26px,5vw,54px);color:#F0EDF1;opacity:0;animation:fin .9s cubic-bezier(.3,.6,.3,1) .1s forwards}
-#intro .word .mark{width:38px;height:38px;margin:0 auto 14px}
+#intro .word{display:grid;justify-items:center;text-align:center;color:#F0EDF1;opacity:0;animation:fin .9s cubic-bezier(.3,.6,.3,1) .1s forwards}
+#intro .word .nm{font-family:var(--serif);font-size:clamp(26px,5vw,54px);display:block}
+#intro .word small{display:block;margin-top:13px;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(240,237,241,.62);font-weight:600}
+#intro .word .mark{width:46px;height:46px;margin:0 0 16px;color:#F0EDF1}
 #intro.open{animation:out .7s ease 1.5s forwards}
 @keyframes fin{to{opacity:1}}
 @keyframes out{to{opacity:0;visibility:hidden}}
@@ -130,7 +132,7 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
 </head>
 <body>
 <div id="intro" aria-hidden="true">
-  <div class="word"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 13v22M19 24c7-5 10-8 11-11M19 24c7 5 10 8 11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Studio Kaar</div>
+  <div class="word"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 13v22M19 24c7-5 10-8 11-11M19 24c7 5 10 8 11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="nm">Studio Kaar</span><small>Hair salon &middot; Vijay Nagar</small></div>
 </div>
 
 <nav class="nav">
