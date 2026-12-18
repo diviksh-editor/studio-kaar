@@ -106,6 +106,7 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
   </svg>
   <div class="cutline"></div>
   <div class="word">Studio Kaar<small>Hair, cut with intent · Ujjain</small></div>
+  <div class="hint">Sound on</div>
 </div>
 
 <div class="site">
@@ -244,8 +245,6 @@ footer{padding:26px var(--pad) 40px;border-top:1px solid var(--line);display:fle
     var dt=Math.min((now-last)/1000,.05); last=now; t+=dt;
     if(!intro.classList.contains('gone')){ drawStrands(ct); drawStrands(cb); }
     raf=requestAnimationFrame(loop);
-  }
-  build(); addEventListener('resize', build, {passive:true}); requestAnimationFrame(loop);
   }
   build(); addEventListener('resize', build, {passive:true}); requestAnimationFrame(loop);
 
